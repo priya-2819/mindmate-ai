@@ -1,0 +1,6 @@
+{
+  "name": "MindMate AI",
+  "description": "An intelligent mental health companion featuring AI emotion detection, personalized support, 24/7 chatbot, and early risk prediction.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"],
+  "majorCapabilities": []
+}

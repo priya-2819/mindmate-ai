@@ -1,0 +1,78 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and metadata",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastLogin": { "type": "string", "format": "date-time" },
+        "streak": { "type": "number" },
+        "isVerified": { "type": "boolean" }
+      },
+      "required": ["uid", "email"]
+    },
+    "MoodLog": {
+      "title": "Mood Log",
+      "description": "Daily mood and stress assessment",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "moodScore": { "type": "number" },
+        "stressScore": { "type": "number" },
+        "note": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "aiInsights": { "type": "string" }
+      },
+      "required": ["userId", "moodScore", "stressScore", "timestamp"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "Individual message in a support chat session",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "sessionId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "sessionId", "role", "text", "timestamp"]
+    },
+    "CommunityPost": {
+      "title": "Community Post",
+      "description": "Anonymous support post",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "content": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "supportCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "content", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/users/{userId}/moodLogs/{logId}": {
+      "schema": "MoodLog",
+      "description": "Historical mood tracking for a user"
+    },
+    "/users/{userId}/chats/{sessionId}/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Private support chat messages"
+    },
+    "/communityPosts/{postId}": {
+      "schema": "CommunityPost",
+      "description": "Publicly readable anonymous support posts"
+    }
+  }
+}
